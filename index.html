@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Creative Math Sales Kit & Lead CRM</title>
+  <style>
+    :root {
+      --ink: #1f2933;
+      --muted: #5f6c7b;
+      --line: #d8dee6;
+      --paper: #ffffff;
+      --wash: #f5f7fb;
+      --navy: #264653;
+      --teal: #2a9d8f;
+      --amber: #e9a227;
+      --coral: #e76f51;
+      --green: #2f855a;
+      --red: #c53030;
+      --shadow: 0 12px 28px rgba(31, 41, 51, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, "Noto Sans SC", "Microsoft YaHei", sans-serif;
+      background: var(--wash);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      border: 0;
+      cursor: pointer;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 20px;
+      background: rgba(255, 255, 255, 0.94);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 220px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .brand-logo {
+      width: 138px;
+      height: auto;
+      display: block;
+      border-radius: 6px;
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .nav button,
+    .lang button,
+    .action,
+    .ghost,
+    .danger {
+      min-height: 38px;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-weight: 700;
+    }
+
+    .nav button,
+    .lang button,
+    .ghost {
+      background: #eef2f6;
+      color: var(--ink);
+    }
+
+    .nav button.active,
+    .lang button.active,
+    .action {
+      background: var(--teal);
+      color: #fff;
+    }
+
+    .danger {
+      background: var(--red);
+      color: #fff;
+    }
+
+    .lang {
+      display: flex;
+      gap: 8px;
+    }
+
+    .hero {
+      min-height: 420px;
+      display: grid;
+      align-items: end;
+      padding: 72px 20px 34px;
+      color: #fff;
+      background:
+        linear-gradient(180deg, rgba(38, 70, 83, 0.5), rgba(20, 37, 45, 0.94)),
+        url("https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=1800&q=80") center / cover;
+    }
+
+    .hero-inner,
+    .wrap {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      max-width: 850px;
+      margin: 0;
+      font-size: clamp(36px, 6vw, 72px);
+      line-height: 1.02;
+      letter-spacing: 0;
+    }
+
+    .hero-logo {
+      display: block;
+      width: min(420px, 82vw);
+      height: auto;
+      margin: 18px 0 20px;
+      padding: 12px 16px;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.22);
+    }
+
+    .hero p {
+      max-width: 720px;
+      margin: 18px 0 0;
+      font-size: 19px;
+      color: #edf5f4;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .page {
+      padding: 30px 20px 46px;
+    }
+
+    .panel {
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .section {
+      padding: 26px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section:last-child {
+      border-bottom: 0;
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      color: var(--navy);
+      font-size: clamp(24px, 3vw, 34px);
+      letter-spacing: 0;
+    }
+
+    h3 {
+      margin: 0 0 10px;
+      color: var(--navy);
+      font-size: 19px;
+    }
+
+    p {
+      margin: 0 0 12px;
+    }
+
+    ul,
+    ol {
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    .grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .two {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .card,
+    .script,
+    .crm-box {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .card {
+      padding: 18px;
+    }
+
+    .script {
+      padding: 16px;
+      border-left: 6px solid var(--amber);
+      box-shadow: none;
+      white-space: pre-line;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      border-radius: 999px;
+      padding: 4px 10px;
+      background: #e6f4f1;
+      color: #17675d;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .warning {
+      border-left: 6px solid var(--coral);
+      background: #fff5f1;
+    }
+
+    .success {
+      border-left: 6px solid var(--green);
+      background: #f0fff7;
+    }
+
+    .crm {
+      display: grid;
+      grid-template-columns: 360px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .crm-box {
+      padding: 18px;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    label {
+      display: grid;
+      gap: 5px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      min-height: 40px;
+      border: 1px solid #c7d0da;
+      border-radius: 8px;
+      padding: 8px 10px;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .toolbar-left,
+    .toolbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat {
+      min-height: 82px;
+      padding: 14px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border: 1px solid var(--line);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 26px;
+      color: var(--navy);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    table {
+      width: 100%;
+      min-width: 1080px;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th,
+    td {
+      padding: 10px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      position: sticky;
+      top: 0;
+      background: #f1f5f9;
+      color: var(--navy);
+      z-index: 1;
+    }
+
+    tr.due td:first-child {
+      border-left: 5px solid var(--coral);
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      padding: 4px 9px;
+      background: #eef2f6;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .status.enrolled,
+    .status.voucher-bought {
+      background: #e7f8ef;
+      color: #17633b;
+    }
+
+    .status.lost {
+      background: #fde8e8;
+      color: #9b1c1c;
+    }
+
+    .mini-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .mini-actions button {
+      min-height: 32px;
+      padding: 6px 8px;
+      border-radius: 7px;
+      background: #eef2f6;
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .note {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    footer {
+      padding: 22px 20px 34px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .topbar {
+        position: static;
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .brand,
+      .nav,
+      .lang {
+        justify-content: center;
+      }
+
+      .brand {
+        min-width: 0;
+      }
+
+      .brand-logo {
+        width: 128px;
+      }
+
+      .two,
+      .three,
+      .crm,
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">
+      <img class="brand-logo" src="class-one-logo.jpeg" alt="Class One" />
+      <span>Creative Math Sales CRM</span>
+    </div>
+    <nav class="nav" aria-label="Main navigation">
+      <button class="active" data-tab="sales" data-i18n="navSales">Sales Guide</button>
+      <button data-tab="crm" data-i18n="navCrm">Lead CRM</button>
+    </nav>
+    <div class="lang" aria-label="Language switcher">
+      <button class="active" data-lang="en">EN</button>
+      <button data-lang="zh">中文</button>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <span class="badge" data-i18n="heroBadge">Creative Math Sales Kit</span>
+      <img class="hero-logo" src="class-one-logo.jpeg" alt="Class One" />
+      <h1 data-i18n="heroTitle">Sell thinking skills, then manage every lead until enrolment.</h1>
+      <p data-i18n="heroText">A bilingual sales guide and browser-based CRM for Creative Math. Track parent details, child details, package type, center code, voucher progress, follow-ups, and enrolment status from one live HTML page.</p>
+      <div class="hero-actions">
+        <button class="action" data-jump="crm" data-i18n="heroCta">Open Lead CRM</button>
+        <button class="ghost" data-jump="sales" data-i18n="heroGuide">View Sales Flow</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="wrap">
+      <section id="sales" class="panel active">
+        <div class="section">
+          <h2 data-i18n="mustTitle">1. What Sales Team Must Understand First</h2>
+          <div class="grid two">
+            <div class="card warning">
+              <h3 data-i18n="notTitle">This is not normal maths tuition.</h3>
+              <p data-i18n="notText">Do not sell it as homework help or exam drilling.</p>
+            </div>
+            <div class="card success">
+              <h3 data-i18n="yesTitle">Sell the transformation.</h3>
+              <p data-i18n="yesText">Creative Math helps children think better, solve unfamiliar questions, explain ideas clearly, and enjoy challenging maths.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <h2 data-i18n="productTitle">2. Product Summary</h2>
+          <div class="grid three">
+            <div class="card"><h3 data-i18n="programName">Programme</h3><p data-i18n="programNameText">Creative Math Programme</p></div>
+            <div class="card"><h3 data-i18n="format">Format</h3><p data-i18n="formatText">Online class and physical center class options</p></div>
+            <div class="card"><h3 data-i18n="duration">Trial Voucher</h3><p data-i18n="durationText">Parents start with a trial voucher first: 4 online trial classes or 2 physical trial classes.</p></div>
+          </div>
+          <p><strong data-i18n="focusLabel">Focus:</strong> <span data-i18n="focusText">HOTS, creative thinking, problem solving, reasoning, teamwork, and presentation confidence.</span></p>
+        </div>
+
+        <div class="section">
+          <h2 data-i18n="buyerTitle">3. Who Should Buy This</h2>
+          <ul>
+            <li data-i18n="buyer1">Parents whose child is already good in maths but needs more challenge.</li>
+            <li data-i18n="buyer2">Parents whose child gets stuck when questions are asked differently.</li>
+            <li data-i18n="buyer3">Parents who want their child to build confidence.</li>
+            <li data-i18n="buyer4">Parents who care about STEM, Olympiad, future skills, or gifted learning.</li>
+            <li data-i18n="buyer5">Parents who do not want only memorisation or exam drilling.</li>
+          </ul>
+        </div>
+
+        <div class="section">
+          <h2 data-i18n="flowTitle">4. Step-by-Step Sales Flow</h2>
+          <div class="grid two">
+            <div class="card">
+              <span class="badge">Step 1</span>
+              <h3 data-i18n="step1Title">Start the conversation</h3>
+              <div class="script" data-i18n="step1Script">How old is your child?
+
+How is your child currently doing in maths?
+
+Are you looking for normal tuition, or something to improve thinking and problem-solving skills?</div>
+            </div>
+            <div class="card">
+              <span class="badge">Step 2</span>
+              <h3 data-i18n="step2Title">Identify the parent's pain point</h3>
+              <div class="script" data-i18n="step2Script">Does your child get stuck when the question looks different from what they learned?
+
+Does your child enjoy challenging questions or puzzles?
+
+Is your child confident in explaining the answer?</div>
+            </div>
+            <div class="card">
+              <span class="badge">Step 3</span>
+              <h3 data-i18n="step3Title">Match the programme to the need</h3>
+              <div class="script" data-i18n="step3Script">For strong students: This gives your child deeper challenges beyond school maths.
+
+For average or weaker students: We guide them to understand how to approach problems calmly and logically.
+
+For confidence: Every class includes discussion and debrief so students practise sharing ideas.</div>
+            </div>
+            <div class="card">
+              <span class="badge">Step 4</span>
+              <h3 data-i18n="step4Title">Push the trial voucher first</h3>
+              <div class="script" data-i18n="step4Script">Before deciding on full enrolment, parents can start with a Creative Math trial voucher.
+
+If they prefer online learning, recommend the online trial package.
+
+If they prefer face-to-face learning, recommend the physical center trial package and record the center code in the CRM.</div>
+            </div>
+            <div class="card">
+              <span class="badge">Step 5</span>
+              <h3 data-i18n="step5Title">Explain the trial outcome</h3>
+              <div class="script" data-i18n="step5Script">The trial is for parents to see how the child responds to Creative Math. After the trial classes, the parent can decide whether to enrol in the full programme.</div>
+            </div>
+            <div class="card">
+              <span class="badge">Step 6</span>
+              <h3 data-i18n="step6Title">Close the voucher</h3>
+              <div class="script" data-i18n="step6Script">Based on what you shared, I think this programme is suitable for your child because it focuses on exactly what they need: thinking skills and problem-solving confidence.
+
+Would you prefer the online trial or physical center trial?
+
+Would you like me to help reserve the trial voucher first, then we can decide on enrolment after the trial?</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <h2 data-i18n="objectionTitle">5. Objection Handling</h2>
+          <div class="grid two">
+            <div class="card"><h3 data-i18n="obj1">My child already attends maths tuition.</h3><p data-i18n="obj1Reply">That is fine. This programme is different from tuition. Tuition usually helps with school syllabus and exams. Our programme focuses on creative thinking, HOTS, problem solving, and confidence.</p></div>
+            <div class="card"><h3 data-i18n="obj2">My child is already good in maths.</h3><p data-i18n="obj2Reply">That is exactly why this can be suitable. Strong students often need more challenging activities to stretch their thinking beyond school level.</p></div>
+            <div class="card"><h3 data-i18n="obj3">My child is weak in maths.</h3><p data-i18n="obj3Reply">No problem. We guide students step by step. The goal is not to pressure them, but to help them handle problems calmly and build confidence.</p></div>
+            <div class="card"><h3 data-i18n="obj4">I prefer physical class.</h3><p data-i18n="obj4Reply">That is fine. Creative Math has both online and physical centre class options. We can start with the suitable trial package first.</p></div>
+          </div>
+        </div>
+
+        <div class="section">
+          <h2 data-i18n="messageTitle">6. WhatsApp Messages</h2>
+          <div class="grid two">
+            <div class="card">
+              <h3 data-i18n="firstMessage">First reply</h3>
+              <div class="script" id="firstMessageText" data-i18n="firstMessageText">Hi, thanks for your interest in our Creative Math Programme.
+
+This is not a normal maths tuition class. It is a HOTS and creative problem-solving programme designed to help children think deeper, solve unfamiliar questions, and explain their reasoning confidently.
+
+Trial options:
+- Online trial package: 4 trial classes
+- Physical center trial package: 2 trial classes
+- Focus: creative thinking, problem solving, reasoning, teamwork, and presentation confidence
+
+May I know your child's age, current maths level, and whether you prefer online or physical class?</div>
+              <button class="ghost copy" data-copy="firstMessageText" data-i18n="copyMessage">Copy message</button>
+            </div>
+            <div class="card">
+              <h3 data-i18n="followMessage">Follow-up</h3>
+              <div class="script" id="followMessageText" data-i18n="followMessageText">Hi, just following up.
+
+Based on what you shared, I think this programme may be suitable because it helps children build stronger thinking and problem-solving skills, not just memorise maths methods.
+
+Would you prefer to start with the online trial or physical center trial first?</div>
+              <button class="ghost copy" data-copy="followMessageText" data-i18n="copyMessage2">Copy message</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="crm" class="panel">
+        <div class="section">
+          <h2 data-i18n="crmTitle">Lead CRM</h2>
+          <p class="note" data-i18n="crmNote">This CRM saves in this browser. Export data regularly and import it on another device if the team needs to share records.</p>
+          <div class="crm">
+            <div class="crm-box">
+              <h3 data-i18n="leadFormTitle">Add or update lead</h3>
+              <form id="leadForm" class="form-grid">
+                <input type="hidden" id="leadId" />
+                <label><span data-i18n="parentName">Parent name</span><input id="parentName" required /></label>
+                <label><span data-i18n="phone">Phone number</span><input id="phone" required inputmode="tel" /></label>
+                <div class="row">
+                  <label><span data-i18n="childName">Child name</span><input id="childName" /></label>
+                  <label><span data-i18n="childAge">Child age</span><input id="childAge" type="number" min="3" max="18" /></label>
+                </div>
+                <div class="row">
+                  <label><span data-i18n="packageType">Package type</span>
+                    <select id="packageType"></select>
+                  </label>
+                  <label><span data-i18n="centerCode">Center code</span><input id="centerCode" /></label>
+                </div>
+                <label><span data-i18n="source">Lead source</span><input id="source" placeholder="Facebook, referral, roadshow" /></label>
+                <div class="row">
+                  <label><span data-i18n="statusLabel">Status</span>
+                    <select id="status"></select>
+                  </label>
+                  <label><span data-i18n="owner">Sales owner</span><input id="owner" /></label>
+                </div>
+                <div class="row">
+                  <label><span data-i18n="nextFollowUp">Next follow-up</span><input id="nextFollowUp" type="date" /></label>
+                  <label><span data-i18n="lastContacted">Last contacted</span><input id="lastContacted" type="date" /></label>
+                </div>
+                <label><span data-i18n="interest">Parent need / pain point</span><textarea id="interest"></textarea></label>
+                <label><span data-i18n="notes">Contact notes</span><textarea id="notes"></textarea></label>
+                <div class="toolbar-left">
+                  <button class="action" type="submit" data-i18n="saveLead">Save lead</button>
+                  <button class="ghost" type="button" id="resetForm" data-i18n="clearForm">Clear form</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="crm-box">
+              <div class="stats">
+                <div class="stat"><span data-i18n="statTotal">Total leads</span><strong id="statTotal">0</strong></div>
+                <div class="stat"><span data-i18n="statDue">Due follow-ups</span><strong id="statDue">0</strong></div>
+                <div class="stat"><span data-i18n="statVoucher">Voucher bought</span><strong id="statVoucher">0</strong></div>
+                <div class="stat"><span data-i18n="statEnrolled">Enrolled</span><strong id="statEnrolled">0</strong></div>
+              </div>
+
+              <div class="toolbar">
+                <div class="toolbar-left">
+                  <input id="search" aria-label="Search leads" data-i18n-placeholder="searchPlaceholder" placeholder="Search name, phone, child, notes" />
+                  <select id="statusFilter" aria-label="Filter by status"></select>
+                </div>
+                <div class="toolbar-right">
+                  <button class="ghost" id="exportCsv" data-i18n="exportCsv">Export CSV</button>
+                  <button class="ghost" id="exportJson" data-i18n="exportJson">Export JSON</button>
+                  <label class="ghost" for="importJson" style="display:inline-flex;align-items:center;gap:6px;margin:0;" data-i18n="importJson">Import JSON</label>
+                  <input class="hidden" id="importJson" type="file" accept="application/json" />
+                </div>
+              </div>
+
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th data-i18n="thParent">Parent</th>
+                      <th data-i18n="thChild">Child</th>
+                      <th data-i18n="thPackage">Package / Center</th>
+                      <th data-i18n="thStatus">Status</th>
+                      <th data-i18n="thFollow">Follow-up</th>
+                      <th data-i18n="thNeed">Need / notes</th>
+                      <th data-i18n="thOwner">Owner</th>
+                      <th data-i18n="thActions">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="leadRows"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer data-i18n="footer">Creative Math Sales Kit & Lead CRM</footer>
+
+  <script>
+    const translations = {
+      en: {
+        navSales: "Sales Guide", navCrm: "Lead CRM",
+        heroBadge: "Creative Math Sales Kit",
+        heroTitle: "Sell thinking skills, then manage every lead until enrolment.",
+        heroText: "A bilingual sales guide and browser-based CRM for Creative Math. Track parent details, child details, package type, center code, voucher progress, follow-ups, and enrolment status from one live HTML page.",
+        heroCta: "Open Lead CRM", heroGuide: "View Sales Flow",
+        mustTitle: "1. What Sales Team Must Understand First", notTitle: "This is not normal maths tuition.", notText: "Do not sell it as homework help or exam drilling.", yesTitle: "Sell the transformation.", yesText: "Creative Math helps children think better, solve unfamiliar questions, explain ideas clearly, and enjoy challenging maths.",
+        productTitle: "2. Product Summary", programName: "Programme", programNameText: "Creative Math Programme", format: "Format", formatText: "Online class and physical center class options", duration: "Trial Voucher", durationText: "Parents start with a trial voucher first: 4 online trial classes or 2 physical trial classes.", focusLabel: "Focus:", focusText: "HOTS, creative thinking, problem solving, reasoning, teamwork, and presentation confidence.",
+        buyerTitle: "3. Who Should Buy This", buyer1: "Parents whose child is already good in maths but needs more challenge.", buyer2: "Parents whose child gets stuck when questions are asked differently.", buyer3: "Parents who want their child to build confidence.", buyer4: "Parents who care about STEM, Olympiad, future skills, or gifted learning.", buyer5: "Parents who do not want only memorisation or exam drilling.",
+        flowTitle: "4. Step-by-Step Sales Flow", step1Title: "Start the conversation", step1Script: "How old is your child?\n\nHow is your child currently doing in maths?\n\nAre you looking for normal tuition, or something to improve thinking and problem-solving skills?", step2Title: "Identify the parent's pain point", step2Script: "Does your child get stuck when the question looks different from what they learned?\n\nDoes your child enjoy challenging questions or puzzles?\n\nIs your child confident in explaining the answer?", step3Title: "Match the programme to the need", step3Script: "For strong students: This gives your child deeper challenges beyond school maths.\n\nFor average or weaker students: We guide them to understand how to approach problems calmly and logically.\n\nFor confidence: Every class includes discussion and debrief so students practise sharing ideas.", step4Title: "Push the trial voucher first", step4Script: "Before deciding on full enrolment, parents can start with a Creative Math trial voucher.\n\nIf they prefer online learning, recommend the online trial package.\n\nIf they prefer face-to-face learning, recommend the physical center trial package and record the center code in the CRM.", step5Title: "Explain the trial outcome", step5Script: "The trial is for parents to see how the child responds to Creative Math. After the trial classes, the parent can decide whether to enrol in the full programme.", step6Title: "Close the voucher", step6Script: "Based on what you shared, I think this programme is suitable for your child because it focuses on exactly what they need: thinking skills and problem-solving confidence.\n\nWould you prefer the online trial or physical center trial?\n\nWould you like me to help reserve the trial voucher first, then we can decide on enrolment after the trial?",
+        objectionTitle: "5. Objection Handling", obj1: "My child already attends maths tuition.", obj1Reply: "That is fine. This programme is different from tuition. Tuition usually helps with school syllabus and exams. Our programme focuses on creative thinking, HOTS, problem solving, and confidence.", obj2: "My child is already good in maths.", obj2Reply: "That is exactly why this can be suitable. Strong students often need more challenging activities to stretch their thinking beyond school level.", obj3: "My child is weak in maths.", obj3Reply: "No problem. We guide students step by step. The goal is not to pressure them, but to help them handle problems calmly and build confidence.", obj4: "I prefer physical class.", obj4Reply: "That is fine. Creative Math has both online and physical center class options. We can start with the suitable trial package first.",
+        messageTitle: "6. WhatsApp Messages", firstMessage: "First reply", firstMessageText: "Hi, thanks for your interest in our Creative Math Programme.\n\nThis is not a normal maths tuition class. It is a HOTS and creative problem-solving programme designed to help children think deeper, solve unfamiliar questions, and explain their reasoning confidently.\n\nTrial options:\n- Online trial package: 4 trial classes\n- Physical center trial package: 2 trial classes\n- Focus: creative thinking, problem solving, reasoning, teamwork, and presentation confidence\n\nMay I know your child's age, current maths level, and whether you prefer online or physical class?", followMessage: "Follow-up", followMessageText: "Hi, just following up.\n\nBased on what you shared, I think this programme may be suitable because it helps children build stronger thinking and problem-solving skills, not just memorise maths methods.\n\nWould you prefer to start with the online trial or physical center trial first?", copyMessage: "Copy message", copyMessage2: "Copy message",
+        crmTitle: "Lead CRM", crmNote: "This CRM saves in this browser. Export data regularly and import it on another device if the team needs to share records.", leadFormTitle: "Add or update lead", parentName: "Parent name", phone: "Phone number", childName: "Child name", childAge: "Child age", packageType: "Package type", centerCode: "Center code", source: "Lead source", statusLabel: "Status", owner: "Sales owner", nextFollowUp: "Next follow-up", lastContacted: "Last contacted", interest: "Parent need / pain point", notes: "Contact notes", saveLead: "Save lead", clearForm: "Clear form", statTotal: "Total leads", statDue: "Due follow-ups", statVoucher: "Voucher bought", statEnrolled: "Enrolled", searchPlaceholder: "Search name, phone, child, center, notes", exportCsv: "Export CSV", exportJson: "Export JSON", importJson: "Import JSON", thParent: "Parent", thChild: "Child", thPackage: "Package / Center", thStatus: "Status", thFollow: "Follow-up", thNeed: "Need / notes", thOwner: "Owner", thActions: "Actions",
+        footer: "Creative Math Sales Kit & Lead CRM",
+        edit: "Edit", remove: "Delete", allStatuses: "All statuses", copied: "Copied", noLeads: "No leads yet. Add the first enquiry from the form."
+      },
+      zh: {
+        navSales: "销售指南", navCrm: "客户管理",
+        heroBadge: "Creative Math 销售工具",
+        heroTitle: "销售的是思维能力，并把每个线索管理到报名为止。",
+        heroText: "Creative Math 双语销售指南与浏览器客户管理工具。可记录家长资料、孩子资料、配套类型、中心代码、体验券进度、跟进日期和正式报名状态。",
+        heroCta: "打开客户管理", heroGuide: "查看销售流程",
+        mustTitle: "1. 销售团队必须先理解", notTitle: "这不是普通数学补习。", notText: "不要把它卖成作业辅导或考试操练。", yesTitle: "销售孩子的改变。", yesText: "Creative Math 帮助孩子提升思考能力，解决陌生题目，清楚表达想法，并喜欢挑战性的数学。",
+        productTitle: "2. 课程摘要", programName: "课程名称", programNameText: "Creative Math Programme", format: "上课形式", formatText: "线上课程和实体中心课程选择", duration: "体验券", durationText: "家长先从体验券开始：线上 4 堂体验课，或实体中心 2 堂体验课。", focusLabel: "重点：", focusText: "高阶思维、创意思考、解题能力、逻辑推理、团队合作和表达自信。",
+        buyerTitle: "3. 适合购买的家长", buyer1: "孩子数学不错，但需要更高层次挑战的家长。", buyer2: "孩子遇到题型变化就卡住的家长。", buyer3: "希望孩子建立自信的家长。", buyer4: "重视 STEM、奥数、未来能力或资优发展的家长。", buyer5: "不想孩子只靠背公式和刷题的家长。",
+        flowTitle: "4. 销售步骤", step1Title: "开启对话", step1Script: "您的孩子几岁？\n\n孩子目前的数学程度如何？\n\n您想找普通补习，还是想提升孩子的思维和解题能力？", step2Title: "找出家长痛点", step2Script: "孩子遇到和课堂例题不一样的问题时，会不会卡住？\n\n孩子喜欢挑战题或益智题吗？\n\n孩子有信心解释自己的答案吗？", step3Title: "把课程对应到需求", step3Script: "如果孩子数学强：这个课程能给孩子学校以外更深入的挑战。\n\n如果孩子中等或较弱：我们会一步步引导孩子冷静、有逻辑地处理问题。\n\n如果家长想培养自信：每堂课都有讨论和复盘，孩子会练习表达自己的想法。", step4Title: "先推动体验券", step4Script: "在决定正式报名之前，家长可以先从 Creative Math 体验券开始。\n\n如果家长偏好线上学习，推荐线上体验配套。\n\n如果家长偏好面对面学习，推荐实体中心体验配套，并在 CRM 记录中心代码。", step5Title: "说明体验目标", step5Script: "体验课是让家长观察孩子是否适合 Creative Math。完成体验课后，家长再决定是否报名完整课程。", step6Title: "促成体验券", step6Script: "根据您刚才分享的情况，我认为这个课程适合您的孩子，因为它正好训练孩子需要的思维能力和解题自信。\n\n您比较想选择线上体验，还是实体中心体验？\n\n要不要我先帮您保留体验券，体验后再决定是否正式报名？",
+        objectionTitle: "5. 异议处理", obj1: "我的孩子已经有数学补习。", obj1Reply: "没问题。这个课程和补习不同。补习通常帮助学校课纲和考试，我们的课程重点是创意思考、高阶思维、解题能力和自信。", obj2: "我的孩子数学已经很好。", obj2Reply: "这正是适合的原因。数学强的孩子通常需要更有挑战的活动，把思维拉到学校水平之外。", obj3: "我的孩子数学比较弱。", obj3Reply: "没关系。我们会一步步引导。目标不是给压力，而是帮助孩子冷静处理问题并建立信心。", obj4: "我比较想要实体课。", obj4Reply: "没问题。Creative Math 有线上和实体中心课程选择。我们可以先从适合的体验配套开始。",
+        messageTitle: "6. WhatsApp 信息", firstMessage: "第一次回复", firstMessageText: "您好，谢谢您对 Creative Math Programme 感兴趣。\n\n这不是普通数学补习，而是高阶思维和创意解题课程，帮助孩子更深入思考、解决陌生题目，并有信心解释自己的推理。\n\n体验选择：\n- 线上体验配套：4 堂体验课\n- 实体中心体验配套：2 堂体验课\n- 重点：创意思考、解题能力、逻辑推理、团队合作和表达自信\n\n请问您的孩子几岁？目前数学程度如何？您比较偏好线上课还是实体课？", followMessage: "跟进信息", followMessageText: "您好，我想跟进一下。\n\n根据您分享的情况，我觉得这个课程可能适合您的孩子，因为它帮助孩子建立更强的思维和解题能力，不只是背数学方法。\n\n您比较想先从线上体验，还是实体中心体验开始？", copyMessage: "复制信息", copyMessage2: "复制信息",
+        crmTitle: "客户线索管理", crmNote: "此 CRM 数据会储存在当前浏览器。团队若需要共享记录，请定期导出数据，并在另一台设备导入。", leadFormTitle: "新增或更新客户", parentName: "家长姓名", phone: "电话号码", childName: "孩子姓名", childAge: "孩子年龄", packageType: "配套类型", centerCode: "中心代码", source: "线索来源", statusLabel: "状态", owner: "负责销售", nextFollowUp: "下次跟进", lastContacted: "上次联系", interest: "家长需求 / 痛点", notes: "联系记录", saveLead: "保存客户", clearForm: "清空表格", statTotal: "总线索", statDue: "需跟进", statVoucher: "已买体验券", statEnrolled: "已报名", searchPlaceholder: "搜索姓名、电话、孩子、中心、备注", exportCsv: "导出 CSV", exportJson: "导出 JSON", importJson: "导入 JSON", thParent: "家长", thChild: "孩子", thPackage: "配套 / 中心", thStatus: "状态", thFollow: "跟进", thNeed: "需求 / 备注", thOwner: "负责人", thActions: "操作",
+        footer: "Creative Math 销售工具与客户管理",
+        edit: "编辑", remove: "删除", allStatuses: "全部状态", copied: "已复制", noLeads: "还没有线索。请从表格新增第一个询问。"
+      }
+    };
+
+    const statusOptions = [
+      ["new", "New", "新线索"],
+      ["contacted", "Contacted", "已联系"],
+      ["qualified", "Qualified", "已筛选"],
+      ["voucher-pending", "Voucher Pending", "体验券待购买"],
+      ["voucher-bought", "Voucher Bought", "已买体验券"],
+      ["enrolled", "Enrolled", "已报名"],
+      ["lost", "Lost", "已流失"]
+    ];
+
+    const packageOptions = [
+      ["", "Not selected", "未选择"],
+      ["online", "Online trial package", "线上体验配套"],
+      ["physical", "Physical center trial package", "实体中心体验配套"]
+    ];
+
+    const storageKey = "creativeMathLeadCrm";
+    let lang = localStorage.getItem("creativeMathLang") || "en";
+    let leads = JSON.parse(localStorage.getItem(storageKey) || "[]");
+
+    const $ = (selector) => document.querySelector(selector);
+    const $$ = (selector) => Array.from(document.querySelectorAll(selector));
+    const t = (key) => translations[lang][key] || translations.en[key] || key;
+    const statusLabel = (value) => {
+      const item = statusOptions.find((status) => status[0] === value);
+      if (!item) return value;
+      return lang === "zh" ? item[2] : item[1];
+    };
+    const packageLabel = (value) => {
+      const item = packageOptions.find((option) => option[0] === value);
+      if (!item) return value || "-";
+      return lang === "zh" ? item[2] : item[1];
+    };
+
+    function applyLanguage() {
+      document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+      $$("[data-i18n]").forEach((el) => {
+        el.textContent = t(el.dataset.i18n);
+      });
+      $$("[data-i18n-placeholder]").forEach((el) => {
+        el.placeholder = t(el.dataset.i18nPlaceholder);
+      });
+      $$(".lang button").forEach((button) => button.classList.toggle("active", button.dataset.lang === lang));
+      buildStatusSelects();
+      buildPackageSelect();
+      renderLeads();
+    }
+
+    function buildStatusSelects() {
+      const status = $("#status");
+      const filter = $("#statusFilter");
+      const selectedStatus = status.value || "new";
+      const selectedFilter = filter.value || "";
+      status.innerHTML = statusOptions.map((option) => `<option value="${option[0]}">${statusLabel(option[0])}</option>`).join("");
+      filter.innerHTML = `<option value="">${t("allStatuses")}</option>` + statusOptions.map((option) => `<option value="${option[0]}">${statusLabel(option[0])}</option>`).join("");
+      status.value = selectedStatus;
+      filter.value = selectedFilter;
+    }
+
+    function buildPackageSelect() {
+      const packageType = $("#packageType");
+      const selectedPackage = packageType.value || "";
+      packageType.innerHTML = packageOptions.map((option) => `<option value="${option[0]}">${packageLabel(option[0])}</option>`).join("");
+      packageType.value = selectedPackage;
+    }
+
+    function saveLeads() {
+      localStorage.setItem(storageKey, JSON.stringify(leads));
+    }
+
+    function formData() {
+      return {
+        id: $("#leadId").value || crypto.randomUUID(),
+        parentName: $("#parentName").value.trim(),
+        phone: $("#phone").value.trim(),
+        childName: $("#childName").value.trim(),
+        childAge: $("#childAge").value.trim(),
+        packageType: $("#packageType").value,
+        centerCode: $("#centerCode").value.trim(),
+        source: $("#source").value.trim(),
+        status: $("#status").value,
+        owner: $("#owner").value.trim(),
+        nextFollowUp: $("#nextFollowUp").value,
+        lastContacted: $("#lastContacted").value,
+        interest: $("#interest").value.trim(),
+        notes: $("#notes").value.trim(),
+        updatedAt: new Date().toISOString()
+      };
+    }
+
+    function fillForm(lead) {
+      $("#leadId").value = lead.id || "";
+      Object.keys(lead).forEach((key) => {
+        const input = $("#" + key);
+        if (input) input.value = lead[key] || "";
+      });
+      window.scrollTo({ top: $("#crm").offsetTop - 10, behavior: "smooth" });
+    }
+
+    function clearForm() {
+      $("#leadForm").reset();
+      $("#leadId").value = "";
+      $("#status").value = "new";
+      $("#packageType").value = "";
+    }
+
+    function isDue(lead) {
+      if (!lead.nextFollowUp || ["enrolled", "lost"].includes(lead.status)) return false;
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const followUp = new Date(lead.nextFollowUp + "T00:00:00");
+      return followUp <= today;
+    }
+
+    function filteredLeads() {
+      const search = $("#search").value.toLowerCase();
+      const filter = $("#statusFilter").value;
+      return leads.filter((lead) => {
+        const blob = Object.values(lead).join(" ").toLowerCase();
+        return (!filter || lead.status === filter) && (!search || blob.includes(search));
+      });
+    }
+
+    function renderStats() {
+      $("#statTotal").textContent = leads.length;
+      $("#statDue").textContent = leads.filter(isDue).length;
+      $("#statVoucher").textContent = leads.filter((lead) => lead.status === "voucher-bought").length;
+      $("#statEnrolled").textContent = leads.filter((lead) => lead.status === "enrolled").length;
+    }
+
+    function renderLeads() {
+      renderStats();
+      const rows = filteredLeads();
+      $("#leadRows").innerHTML = rows.length ? rows.map((lead) => `
+        <tr class="${isDue(lead) ? "due" : ""}">
+          <td><strong>${escapeHtml(lead.parentName)}</strong><br><a href="tel:${escapeHtml(lead.phone)}">${escapeHtml(lead.phone)}</a><br><span class="note">${escapeHtml(lead.source || "")}</span></td>
+          <td>${escapeHtml(lead.childName || "-")}<br><span class="note">${lead.childAge ? escapeHtml(lead.childAge) + (lang === "zh" ? " 岁" : " years") : ""}</span></td>
+          <td>${escapeHtml(packageLabel(lead.packageType || ""))}<br><span class="note">${escapeHtml(lead.centerCode || "")}</span></td>
+          <td><span class="status ${escapeHtml(lead.status)}">${statusLabel(lead.status)}</span></td>
+          <td>${escapeHtml(lead.nextFollowUp || "-")}<br><span class="note">${escapeHtml(lead.lastContacted || "")}</span></td>
+          <td>${escapeHtml(lead.interest || "-")}<br><span class="note">${escapeHtml(lead.notes || "")}</span></td>
+          <td>${escapeHtml(lead.owner || "-")}</td>
+          <td>
+            <div class="mini-actions">
+              <button data-edit="${lead.id}">${t("edit")}</button>
+              <button data-delete="${lead.id}">${t("remove")}</button>
+            </div>
+          </td>
+        </tr>
+      `).join("") : `<tr><td colspan="8">${t("noLeads")}</td></tr>`;
+    }
+
+    function escapeHtml(value) {
+      return String(value || "").replace(/[&<>"']/g, (char) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
+      }[char]));
+    }
+
+    function download(filename, content, type) {
+      const blob = new Blob([content], { type });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function toCsv() {
+      const fields = ["parentName", "phone", "childName", "childAge", "packageType", "centerCode", "source", "status", "owner", "nextFollowUp", "lastContacted", "interest", "notes", "updatedAt"];
+      const lines = [fields.join(",")];
+      leads.forEach((lead) => {
+        lines.push(fields.map((field) => `"${String(lead[field] || "").replace(/"/g, '""')}"`).join(","));
+      });
+      return lines.join("\n");
+    }
+
+    function showTab(tab) {
+      $$(".panel").forEach((panel) => panel.classList.toggle("active", panel.id === tab));
+      $$(".nav button").forEach((button) => button.classList.toggle("active", button.dataset.tab === tab));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    $$(".nav button, [data-jump]").forEach((button) => {
+      button.addEventListener("click", () => showTab(button.dataset.tab || button.dataset.jump));
+    });
+
+    $$(".lang button").forEach((button) => {
+      button.addEventListener("click", () => {
+        lang = button.dataset.lang;
+        localStorage.setItem("creativeMathLang", lang);
+        applyLanguage();
+      });
+    });
+
+    $("#leadForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const data = formData();
+      const existingIndex = leads.findIndex((lead) => lead.id === data.id);
+      if (existingIndex >= 0) leads[existingIndex] = data;
+      else leads.unshift(data);
+      saveLeads();
+      clearForm();
+      renderLeads();
+    });
+
+    $("#resetForm").addEventListener("click", clearForm);
+    $("#search").addEventListener("input", renderLeads);
+    $("#statusFilter").addEventListener("change", renderLeads);
+
+    $("#leadRows").addEventListener("click", (event) => {
+      const editId = event.target.dataset.edit;
+      const deleteId = event.target.dataset.delete;
+      if (editId) {
+        const lead = leads.find((item) => item.id === editId);
+        if (lead) fillForm(lead);
+      }
+      if (deleteId && confirm(lang === "zh" ? "确定删除这个客户记录吗？" : "Delete this lead record?")) {
+        leads = leads.filter((item) => item.id !== deleteId);
+        saveLeads();
+        renderLeads();
+      }
+    });
+
+    $("#exportCsv").addEventListener("click", () => download("creative-math-leads.csv", toCsv(), "text/csv"));
+    $("#exportJson").addEventListener("click", () => download("creative-math-leads.json", JSON.stringify(leads, null, 2), "application/json"));
+    $("#importJson").addEventListener("change", async (event) => {
+      const file = event.target.files[0];
+      if (!file) return;
+      const imported = JSON.parse(await file.text());
+      if (!Array.isArray(imported)) return alert("Invalid file");
+      const byId = new Map(leads.map((lead) => [lead.id, lead]));
+      imported.forEach((lead) => {
+        const id = lead.id || crypto.randomUUID();
+        byId.set(id, { ...lead, id });
+      });
+      leads = Array.from(byId.values());
+      saveLeads();
+      renderLeads();
+      event.target.value = "";
+    });
+
+    $$(".copy").forEach((button) => {
+      button.addEventListener("click", async () => {
+        await navigator.clipboard.writeText($("#" + button.dataset.copy).textContent.trim());
+        const original = button.textContent;
+        button.textContent = t("copied");
+        setTimeout(() => { button.textContent = original; }, 1200);
+      });
+    });
+
+    applyLanguage();
+  </script>
+</body>
+</html>
